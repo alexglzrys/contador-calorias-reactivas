@@ -2,16 +2,19 @@ import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import { categories } from "../data/categories";
 import type { Activity } from "../types";
 
+// Estado inicial del formulario de actividades
+const initialStateForm: Activity = {
+  id: "",
+  category: 1,
+  name: "",
+  calories: 0,
+};
 interface FormProps {
   onHandleSaveActivity: (activity: Activity) => void;
 }
 export default function Form({ onHandleSaveActivity }: FormProps) {
   // Estado local para el formularo
-  const [activityForm, setActivityForm] = useState<Activity>({
-    category: 1,
-    name: "",
-    calories: 0,
-  });
+  const [activityForm, setActivityForm] = useState<Activity>(initialStateForm);
 
   // Manejador de cambios para los controles del formulario (campos controlados por estado)
   const handleChange = (
@@ -30,7 +33,9 @@ export default function Form({ onHandleSaveActivity }: FormProps) {
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    onHandleSaveActivity(activityForm);
+    // Asignar un id único a la nueva actividad
+    onHandleSaveActivity({ ...activityForm, id: window.crypto.randomUUID() });
+    setActivityForm(initialStateForm);
   };
 
   const isValidActivity =
