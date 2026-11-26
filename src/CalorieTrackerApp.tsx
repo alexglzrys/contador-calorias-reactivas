@@ -1,7 +1,7 @@
 function CalorieTrackerApp() {
   return (
     <>
-      <h1>Contador de Calorías</h1>
+      <h1 className="text-3xl">Contador de Calorías</h1>
     </>
   );
 }
