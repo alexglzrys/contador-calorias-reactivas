@@ -2,7 +2,10 @@ import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import { categories } from "../data/categories";
 import type { Activity } from "../types";
 
-export default function Form() {
+interface FormProps {
+  onHandleSaveActivity: (activity: Activity) => void;
+}
+export default function Form({ onHandleSaveActivity }: FormProps) {
   // Estado local para el formularo
   const [activityForm, setActivityForm] = useState<Activity>({
     category: 1,
@@ -27,11 +30,11 @@ export default function Form() {
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
+    onHandleSaveActivity(activityForm);
   };
 
   const isValidActivity =
     activityForm.name.trim() !== "" && activityForm.calories > 0;
-  console.log(isValidActivity);
 
   return (
     <form

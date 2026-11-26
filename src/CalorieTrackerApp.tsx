@@ -1,6 +1,22 @@
+import { useReducer } from "react";
 import Form from "./componets/Form";
+import { activityReducer, initialState } from "./reducers/activity-reducer";
+import type { Activity } from "./types";
 
 function CalorieTrackerApp() {
+  // ? 4. El Hook useReducer
+  // Conecta el reducer y el initialState dentro del componente, devolviendo el state actual y la función dispatch (disparador de acciones)
+  const [state, dispatch] = useReducer(activityReducer, initialState);
+
+  const handleSaveActivity = (activity: Activity) => {
+    // ? 5. El Despachador (dispatch)
+    // Encargado de enviar una acción al reducer, indicando su tipo y la data (opcional) para completar dicha acción
+    dispatch({
+      type: "save-activity",
+      payload: { newActivity: activity },
+    });
+  };
+
   return (
     <>
       <header className="bg-lime-600 py-3">
@@ -13,7 +29,7 @@ function CalorieTrackerApp() {
 
       <section className="bg-lime-500 py-20 px-5">
         <div className="max-w-4xl mx-auto">
-          <Form />
+          <Form onHandleSaveActivity={handleSaveActivity} />
         </div>
       </section>
     </>
