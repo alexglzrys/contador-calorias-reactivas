@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from "react";
+import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import { categories } from "../data/categories";
 import type { Activity } from "../types";
 
@@ -25,8 +25,19 @@ export default function Form() {
     });
   };
 
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+  };
+
+  const isValidActivity =
+    activityForm.name.trim() !== "" && activityForm.calories > 0;
+  console.log(isValidActivity);
+
   return (
-    <form className="space-y-5 bg-white shadow p-10 rounded-lg">
+    <form
+      className="space-y-5 bg-white shadow p-10 rounded-lg"
+      onSubmit={handleSubmit}
+    >
       <div className="grid grid-cols-1 gap-3">
         <label htmlFor="category" className="font-bold">
           Categoría:
@@ -75,8 +86,11 @@ export default function Form() {
 
       <input
         type="submit"
-        className="bg-gray-800 hover:bg-gray-900 w-full font-bold uppercase text-white p-2 cursor-pointer"
-        value="Guardar Comida o Guardar Ejercicio"
+        className="bg-gray-800 hover:bg-gray-900 w-full font-bold uppercase text-white p-2 cursor-pointer disabled:opacity-50"
+        value={
+          activityForm.category === 1 ? "Guardar Comida" : "Guardar Ejercicio"
+        }
+        disabled={!isValidActivity}
       />
     </form>
   );
