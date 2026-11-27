@@ -49,6 +49,7 @@ function CalorieTrackerApp() {
   const selectedActivity = state.activities.find(
     (currentActivity) => currentActivity.id === state.activeId,
   );
+  const canRestartApp = state.activities.length;
 
   return (
     <>
@@ -57,6 +58,13 @@ function CalorieTrackerApp() {
           <h1 className="text-center text-lg font-bold text-white uppercase">
             Contador de Calorías
           </h1>
+          <button
+            className="uppercase text-white rounded-md bg-slate-800 p-2 text-sm font-bold cursor-pointer hover:bg-slate-950 disabled:opacity-10 disabled:cursor-auto"
+            disabled={!canRestartApp}
+            onClick={() => dispatch({ type: "restart-app" })}
+          >
+            Resetear App
+          </button>
         </div>
       </header>
 

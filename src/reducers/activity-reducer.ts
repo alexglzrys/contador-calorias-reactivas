@@ -42,7 +42,8 @@ export type ActivityActions =
       payload: { newActivity: Activity };
     }
   | { type: "set-activity-id"; payload: { id: Activity["id"] } }
-  | { type: "delete-activity"; payload: { id: Activity["id"] } };
+  | { type: "delete-activity"; payload: { id: Activity["id"] } }
+  | { type: "restart-app" };
 
 // ? 3. Función reductora (reducer)
 // Función pura que recibe el state actual y la action disparada. Evalua el type y siempre debe retornar el nuevo estado sin mutar el anterior
@@ -88,6 +89,11 @@ export const activityReducer = (
         (activity) => activity.id !== action.payload.id,
       ),
     };
+  }
+
+  if (action.type === "restart-app") {
+    // Lógica para resetear la aplicación y las actividades previamente almacenadas
+    return initialState;
   }
 
   return state;
