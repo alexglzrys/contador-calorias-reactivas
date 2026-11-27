@@ -18,6 +18,14 @@ function CalorieTrackerApp() {
     });
   };
 
+  const handleSetActivityId = (id: Activity["id"]) => {
+    dispatch({ type: "set-activity-id", payload: { id } });
+  };
+
+  const selectedActivity = state.activities.find(
+    (currentActivity) => currentActivity.id === state.activeId,
+  );
+
   return (
     <>
       <header className="bg-lime-600 py-3">
@@ -30,12 +38,19 @@ function CalorieTrackerApp() {
 
       <section className="bg-lime-500 py-20 px-5">
         <div className="max-w-4xl mx-auto">
-          <Form onHandleSaveActivity={handleSaveActivity} />
+          <Form
+            key={state.activeId}
+            selectedActivity={selectedActivity}
+            onHandleSaveActivity={handleSaveActivity}
+          />
         </div>
       </section>
 
       <section className="max-w-4xl mx-auto p-10">
-        <ActivityList activities={state.activities} />
+        <ActivityList
+          activities={state.activities}
+          onHandleSetActivityId={handleSetActivityId}
+        />
       </section>
     </>
   );

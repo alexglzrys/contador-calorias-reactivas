@@ -2,31 +2,57 @@ import type { Activity } from "../types";
 
 // ? 1. Estado inicial (initialState)
 // Definir los datos (state) que gestionará el reducer, así como sus valores iniciales
-type ActivityState = {
+export type ActivityState = {
   activities: Activity[];
+  activeId: Activity["id"];
 };
 export const initialState: ActivityState = {
   activities: [],
+  activeId: "",
 };
 
 // ? 2. Las Acciones (actions)
 // Definir las diferentes acciones que pueden pasar en la aplicación y que datos extra se necesitan para que estas acciones ocurran
-export type ActivityActions = {
-  type: "save-activity";
-  payload: { newActivity: Activity };
-};
+export type ActivityActions =
+  | {
+      type: "save-activity";
+      payload: { newActivity: Activity };
+    }
+  | { type: "set-activity-id"; payload: { id: Activity["id"] } };
 
 // ? 3. Función reductora (reducer)
 // Función pura que recibe el state actual y la action disparada. Evalua el type y siempre debe retornar el nuevo estado sin mutar el anterior
 export const activityReducer = (
   state: ActivityState = initialState,
   action: ActivityActions,
-) => {
+): ActivityState => {
   if (action.type === "save-activity") {
     // Lógica para guardar una actividad
+    let updatedActivities: Activity[];
+
+    if (state.activeId) {
+      // Edición
+      updatedActivities = state.activities.map((currentActivity) =>
+        currentActivity.id === state.activeId
+          ? action.payload.newActivity
+          : currentActivity,
+      );
+    } else {
+      // Creación
+      updatedActivities = [...state.activities, action.payload.newActivity];
+    }
     return {
       ...state,
-      activities: [...state.activities, action.payload.newActivity],
+      activities: updatedActivities,
+      activeId: "",
+    };
+  }
+
+  if (action.type === "set-activity-id") {
+    // Lógica para establecer el id de la actividad a editar
+    return {
+      ...state,
+      activeId: action.payload.id,
     };
   }
 

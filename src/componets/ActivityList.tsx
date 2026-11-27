@@ -1,11 +1,16 @@
+import { PencilSquareIcon } from "@heroicons/react/24/outline";
 import { categories } from "../data/categories";
 import type { Activity } from "../types";
 
 interface ActivityListProps {
   activities: Activity[];
+  onHandleSetActivityId: (id: Activity["id"]) => void;
 }
 
-export default function ActivityList({ activities }: ActivityListProps) {
+export default function ActivityList({
+  activities,
+  onHandleSetActivityId,
+}: ActivityListProps) {
   // Obtener el nombre asociado al identificador de la categoría
   const categoryName = (category: Activity["category"]) =>
     categories.find((currentCategory) => currentCategory.id === category)
@@ -19,7 +24,7 @@ export default function ActivityList({ activities }: ActivityListProps) {
       {activities.map((activity) => (
         <div
           key={activity.id}
-          className="px-5 py-10 bg-white mt-5 flex justify-between"
+          className="px-5 py-10 bg-white mt-5 flex justify-between items-center"
         >
           <div className="space-y-2 relative">
             <p
@@ -31,6 +36,15 @@ export default function ActivityList({ activities }: ActivityListProps) {
             <p className="font-black text-4xl text-lime-500">
               {activity.calories} <span>Calorías</span>
             </p>
+          </div>
+          <div>
+            <button
+              type="button"
+              className="cursor-pointer"
+              onClick={() => onHandleSetActivityId(activity.id)}
+            >
+              <PencilSquareIcon className="size-8" />
+            </button>
           </div>
         </div>
       ))}

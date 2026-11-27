@@ -10,11 +10,17 @@ const initialStateForm: Activity = {
   calories: 0,
 };
 interface FormProps {
+  selectedActivity: Activity | undefined;
   onHandleSaveActivity: (activity: Activity) => void;
 }
-export default function Form({ onHandleSaveActivity }: FormProps) {
+export default function Form({
+  selectedActivity,
+  onHandleSaveActivity,
+}: FormProps) {
   // Estado local para el formularo
-  const [activityForm, setActivityForm] = useState<Activity>(initialStateForm);
+  const [activityForm, setActivityForm] = useState<Activity>(
+    selectedActivity ?? initialStateForm,
+  );
 
   // Manejador de cambios para los controles del formulario (campos controlados por estado)
   const handleChange = (
@@ -34,12 +40,20 @@ export default function Form({ onHandleSaveActivity }: FormProps) {
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     // Asignar un id único a la nueva actividad
-    onHandleSaveActivity({ ...activityForm, id: window.crypto.randomUUID() });
+    const activityToSave: Activity = {
+      ...activityForm,
+      id: activityForm.id || window.crypto.randomUUID(),
+    };
+    onHandleSaveActivity(activityToSave);
     setActivityForm(initialStateForm);
   };
 
   const isValidActivity =
     activityForm.name.trim() !== "" && activityForm.calories > 0;
+
+  const actionText = selectedActivity ? "Editar" : "Guardar";
+  const categoryName =
+    categories.find((cat) => cat.id === activityForm.category)?.name ?? "";
 
   return (
     <form
@@ -95,9 +109,7 @@ export default function Form({ onHandleSaveActivity }: FormProps) {
       <input
         type="submit"
         className="bg-gray-800 hover:bg-gray-900 w-full font-bold uppercase text-white p-2 cursor-pointer disabled:opacity-50"
-        value={
-          activityForm.category === 1 ? "Guardar Comida" : "Guardar Ejercicio"
-        }
+        value={`${actionText} ${categoryName}`}
         disabled={!isValidActivity}
       />
     </form>
