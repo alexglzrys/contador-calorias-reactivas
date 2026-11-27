@@ -8,6 +8,7 @@ import {
 } from "./reducers/activity-reducer";
 import type { Activity } from "./types";
 import ActivityList from "./componets/ActivityList";
+import CalorieTracker from "./componets/CalorieTracker";
 
 function CalorieTrackerApp() {
   // ? 4. El Hook useReducer
@@ -75,6 +76,12 @@ function CalorieTrackerApp() {
             selectedActivity={selectedActivity}
             onHandleSaveActivity={handleSaveActivity}
           />
+        </div>
+      </section>
+
+      <section className="bg-gray-800 py-10">
+        <div className="max-w-4xl mx-auto">
+          <CalorieTracker activities={state.activities} />
         </div>
       </section>
 
