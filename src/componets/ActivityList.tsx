@@ -1,15 +1,18 @@
 import { PencilSquareIcon } from "@heroicons/react/24/outline";
 import { categories } from "../data/categories";
 import type { Activity } from "../types";
+import { ArchiveBoxXMarkIcon } from "@heroicons/react/24/solid";
 
 interface ActivityListProps {
   activities: Activity[];
   onHandleSetActivityId: (id: Activity["id"]) => void;
+  onHandleDeleteActivity: (id: Activity["id"]) => void;
 }
 
 export default function ActivityList({
   activities,
   onHandleSetActivityId,
+  onHandleDeleteActivity,
 }: ActivityListProps) {
   // Obtener el nombre asociado al identificador de la categoría
   const categoryName = (category: Activity["category"]) =>
@@ -37,13 +40,20 @@ export default function ActivityList({
               {activity.calories} <span>Calorías</span>
             </p>
           </div>
-          <div>
+          <div className="flex gap-2">
             <button
               type="button"
               className="cursor-pointer"
               onClick={() => onHandleSetActivityId(activity.id)}
             >
               <PencilSquareIcon className="size-8" />
+            </button>
+            <button
+              type="button"
+              className="cursor-pointer"
+              onClick={() => onHandleDeleteActivity(activity.id)}
+            >
+              <ArchiveBoxXMarkIcon className="size-8 text-red-500" />
             </button>
           </div>
         </div>

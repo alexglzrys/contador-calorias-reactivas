@@ -22,6 +22,12 @@ function CalorieTrackerApp() {
     dispatch({ type: "set-activity-id", payload: { id } });
   };
 
+  const handleDeleteActivity = (id: Activity["id"]) => {
+    if (window.confirm("¿Deseas eliminar esta actividad?")) {
+      dispatch({ type: "delete-activity", payload: { id } });
+    }
+  };
+
   const selectedActivity = state.activities.find(
     (currentActivity) => currentActivity.id === state.activeId,
   );
@@ -50,6 +56,7 @@ function CalorieTrackerApp() {
         <ActivityList
           activities={state.activities}
           onHandleSetActivityId={handleSetActivityId}
+          onHandleDeleteActivity={handleDeleteActivity}
         />
       </section>
     </>
