@@ -1,13 +1,31 @@
-import { useReducer } from "react";
+import { useEffect, useReducer } from "react";
 import Form from "./componets/Form";
-import { activityReducer, initialState } from "./reducers/activity-reducer";
+import {
+  activityReducer,
+  initActivityState,
+  initialState,
+  KEY_STORAGE,
+} from "./reducers/activity-reducer";
 import type { Activity } from "./types";
 import ActivityList from "./componets/ActivityList";
 
 function CalorieTrackerApp() {
   // ? 4. El Hook useReducer
   // Conecta el reducer y el initialState dentro del componente, devolviendo el state actual y la función dispatch (disparador de acciones)
-  const [state, dispatch] = useReducer(activityReducer, initialState);
+  // El tercer argumento le indica a React que el valor inicial se leé unicamente al montar el componente, siguientes renderizados se ignora
+  const [state, dispatch] = useReducer(
+    activityReducer,
+    initialState,
+    initActivityState,
+  );
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(KEY_STORAGE, JSON.stringify(state.activities));
+    } catch (error) {
+      console.error("Error al guardar en localStorage", error);
+    }
+  }, [state.activities]);
 
   const handleSaveActivity = (activity: Activity) => {
     // ? 5. El Despachador (dispatch)

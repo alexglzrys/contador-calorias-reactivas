@@ -1,5 +1,20 @@
 import type { Activity } from "../types";
 
+export const KEY_STORAGE = "activities";
+
+const getLocalStorage = (): Activity[] => {
+  try {
+    const savedActivities = localStorage.getItem(KEY_STORAGE);
+    if (!savedActivities) return [];
+
+    const parsed = JSON.parse(savedActivities);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    console.error("Error al leer desde localStorage", error);
+    return [];
+  }
+};
+
 // ? 1. Estado inicial (initialState)
 // Definir los datos (state) que gestionará el reducer, así como sus valores iniciales
 export type ActivityState = {
@@ -10,6 +25,14 @@ export const initialState: ActivityState = {
   activities: [],
   activeId: "",
 };
+
+// Función inicializadora para el 3er argumento del reducer
+// Calcular el estado inicial de forma "perezosa" (lazy initialization) justo en el momento en que el componente se monta por primera vez.
+// Cuando React monta CalorieTrackerApp por primera vez, toma el segundo argumento (initialState) y se lo pasa automáticamente como parámetro (initial) a la tercera función (initActivityState) y procede a ejecutarla.
+export const initActivityState = (initial: ActivityState): ActivityState => ({
+  ...initial,
+  activities: getLocalStorage(),
+});
 
 // ? 2. Las Acciones (actions)
 // Definir las diferentes acciones que pueden pasar en la aplicación y que datos extra se necesitan para que estas acciones ocurran

@@ -19,45 +19,52 @@ export default function ActivityList({
     categories.find((currentCategory) => currentCategory.id === category)
       ?.name ?? "";
 
+  const isEmptyActivities = activities.length === 0;
   return (
     <>
       <h2 className="text-4xl font-bold text-slate-600 text-center">
         Comida y Actividades
       </h2>
-      {activities.map((activity) => (
-        <div
-          key={activity.id}
-          className="px-5 py-10 bg-white mt-5 flex justify-between items-center"
-        >
-          <div className="space-y-2 relative">
-            <p
-              className={`absolute -top-8 -left-8 px-10 py-2 text-white uppercase font-bold ${activity.category === 1 ? "bg-lime-500" : "bg-orange-500"}`}
-            >
-              {categoryName(activity.category)}
-            </p>
-            <p className="text-2xl font-bold pt-5">{activity.name}</p>
-            <p className="font-black text-4xl text-lime-500">
-              {activity.calories} <span>Calorías</span>
-            </p>
+      {isEmptyActivities ? (
+        <p className="text-center mt-5">
+          No hay actividades registradas en este momento...
+        </p>
+      ) : (
+        activities.map((activity) => (
+          <div
+            key={activity.id}
+            className="px-5 py-10 bg-white mt-5 flex justify-between items-center"
+          >
+            <div className="space-y-2 relative">
+              <p
+                className={`absolute -top-8 -left-8 px-10 py-2 text-white uppercase font-bold ${activity.category === 1 ? "bg-lime-500" : "bg-orange-500"}`}
+              >
+                {categoryName(activity.category)}
+              </p>
+              <p className="text-2xl font-bold pt-5">{activity.name}</p>
+              <p className="font-black text-4xl text-lime-500">
+                {activity.calories} <span>Calorías</span>
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                className="cursor-pointer"
+                onClick={() => onHandleSetActivityId(activity.id)}
+              >
+                <PencilSquareIcon className="size-8" />
+              </button>
+              <button
+                type="button"
+                className="cursor-pointer"
+                onClick={() => onHandleDeleteActivity(activity.id)}
+              >
+                <ArchiveBoxXMarkIcon className="size-8 text-red-500" />
+              </button>
+            </div>
           </div>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              className="cursor-pointer"
-              onClick={() => onHandleSetActivityId(activity.id)}
-            >
-              <PencilSquareIcon className="size-8" />
-            </button>
-            <button
-              type="button"
-              className="cursor-pointer"
-              onClick={() => onHandleDeleteActivity(activity.id)}
-            >
-              <ArchiveBoxXMarkIcon className="size-8 text-red-500" />
-            </button>
-          </div>
-        </div>
-      ))}
+        ))
+      )}
     </>
   );
 }
